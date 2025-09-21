@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Admin Login — status.pymovie.uz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pmGreen: '#34C759',
+            pmBlue: '#007AFF',
+            pmYellow: '#FFCC00',
+            pmRed: '#FF3B30',
+            pmGray: '#8E8E93',
+            glassLight: 'rgba(255,255,255,0.72)'
+          },
+          boxShadow: {
+            'soft-lg': '0 10px 30px rgba(16,24,40,0.08)',
+            'soft-sm': '0 6px 18px rgba(16,24,40,0.06)'
+          },
+          borderRadius: {
+            'btn': '9999px',
+            'card': '20px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, Roboto, Arial, sans-serif;
+      --glass-bg: rgba(255,255,255,0.66);
+      --glass-border: rgba(255,255,255,0.65);
+    }
+    html,body{height:100%;font-family:var(--ui-font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    body{background:linear-gradient(180deg,#FBFBFC 0%, #FFFFFF 100%);color:#0f172a;margin:0}
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      backdrop-filter: blur(10px) saturate(120%);
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+      border-radius: 18px;
+    }
+    .glass-soft {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(255,255,255,0.8);
+      -webkit-backdrop-filter: blur(6px) saturate(110%);
+      backdrop-filter: blur(6px) saturate(110%);
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(16,24,40,0.04);
+    }
+    .pressable { transition: transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s; }
+    .pressable:active { transform: translateY(2px) scale(.998); }
+    @media (min-width:1024px){
+      body { background: linear-gradient(180deg,#F7F8FA 0%, #FFFFFF 100%); }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+  <div class="glass p-6 rounded-2xl max-w-sm w-full mx-4">
+    <h2 class="text-lg font-semibold mb-4 text-center">Admin Kirish</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="text-sm text-pmRed mb-4 text-center">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    <form method="POST">
+      <div class="mb-4">
+        <label class="block text-sm text-gray-600 mb-1" for="password">Parol</label>
+        <input type="password" id="password" name="password" class="w-full glass-soft px-3 py-2 rounded-lg text-sm" required>
+      </div>
+      <button type="submit" class="w-full glass pressable px-4 py-2 rounded-btn bg-pmBlue text-white text-sm font-semibold">Kirish</button>
+    </form>
+  </div>
+
+</body>
+</html>

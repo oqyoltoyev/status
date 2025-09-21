@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{{ service.name }} Status — status.pymovie.uz</title>
+  <meta name="description" content="{{ service.name }} detailed status" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pmGreen: '#34C759',
+            pmBlue: '#007AFF',
+            pmYellow: '#FFCC00',
+            pmRed: '#FF3B30',
+            pmGray: '#8E8E93',
+            glassLight: 'rgba(255,255,255,0.72)'
+          },
+          boxShadow: {
+            'soft-lg': '0 10px 30px rgba(16,24,40,0.08)',
+            'soft-sm': '0 6px 18px rgba(16,24,40,0.06)'
+          },
+          borderRadius: {
+            'btn': '9999px',
+            'card': '20px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Inter, Roboto, Arial, sans-serif;
+      --glass-bg: rgba(255,255,255,0.66);
+      --glass-border: rgba(255,255,255,0.65);
+    }
+    html,body{height:100%;font-family:var(--ui-font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    body{background:linear-gradient(180deg,#FBFBFC 0%, #FFFFFF 100%);color:#0f172a;margin:0}
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      backdrop-filter: blur(10px) saturate(120%);
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+      border-radius: 18px;
+    }
+    .glass-soft {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(255,255,255,0.8);
+      -webkit-backdrop-filter: blur(6px) saturate(110%);
+      backdrop-filter: blur(6px) saturate(110%);
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(16,24,40,0.04);
+    }
+    /* small rounded pill button */
+    .pill { border-radius: 9999px; padding:6px 10px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:8px;}
+    /* micro interactions */
+    .pressable { transition: transform .14s cubic-bezier(.2,.8,.2,1), box-shadow .14s; }
+    .pressable:active { transform: translateY(2px) scale(.998); }
+    /* basic responsive */
+    @media (min-width:1024px){
+      body { background: linear-gradient(180deg,#F7F8FA 0%, #FFFFFF 100%); }
+    }
+  </style>
+</head>
+<body class="min-h-screen safe-top">
+
+  <div class="max-w-xl mx-auto px-4 pt-6 pb-20 lg:max-w-5xl lg:px-8">
+    <!-- Topbar -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <img src="https://i.ibb.co/5W11DLW2/photo-2025-03-28-04-17-04.jpg" alt="logo" class="w-12 h-12 rounded-2xl object-cover shadow-soft-lg">
+        <div>
+          <div class="text-lg font-semibold leading-tight">{{ service.name }} </div>
+          <div class="text-xs text-gray-500">{{ service.sub }}</div>
+        </div>
+      </div>
+      <a href="/" class="glass pressable px-3 py-2 rounded-btn flex items-center gap-2">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 18l-6-6 6-6"/></svg>
+        <span class="text-sm">Orqaga</span>
+      </a>
+    </div>
+
+    <!-- Status Card -->
+    <div class="glass p-4 lg:p-6 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">{{ service.name }} Holati</h2>
+        {% set status_map = {
+          'working': {'label': 'Barqaror', 'bg': 'rgba(52,199,89,0.12)', 'color': '#15803d'},
+          'updating': {'label': 'Yangilanmoqda', 'bg': 'rgba(0,122,255,0.12)', 'color': '#0369a1'},
+          'fixing': {'label': 'Yangilanish kutilmoqda', 'bg': 'rgba(255,204,0,0.12)', 'color': '#92400e'},
+          'removed': {'label': "To'xtatilgan", 'bg': 'rgba(255,59,48,0.12)', 'color': '#dc2626'},
+          'pending': {'label': 'Ishlab chiqilmoqda', 'bg': 'rgba(142,142,147,0.12)', 'color': '#6b7280'}
+        } %}
+        {% set m = status_map[service.status] or status_map.pending %}
+        <div class="pill" style="background: {{ m.bg }}; color: {{ m.color }}">{{ m.label }}</div>
+      </div>
+      <p class="text-sm text-gray-600 mb-6">{{ service.reason }}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-gray-500">
+        <div class="glass-soft p-3 rounded-lg text-center">
+          <div class="font-medium text-gray-700">{{ service.version }}</div>
+          <div>Versiya</div>
+        </div>
+        <div class="glass-soft p-3 rounded-lg text-center">
+          <div class="font-medium text-gray-700">{{ service.start or '—' }}</div>
+          <div>Boshlanish</div>
+        </div>
+        <div class="glass-soft p-3 rounded-lg text-center">
+          <div class="font-medium text-gray-700">{{ service.end or '—' }}</div>
+          <div>Tugash</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technologies -->
+    <div class="glass p-4 lg:p-6 mb-6">
+      <h3 class="text-base font-semibold mb-4">Foydalanilgan texnologiyalar</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {% for tech in service.technologies_list %}
+        <div class="glass-soft p-3 rounded-lg text-sm text-gray-600 text-center">{{ tech }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Developer Info -->
+    <div class="glass p-4 lg:p-6">
+      <h3 class="text-base font-semibold mb-4">Dasturchi</h3>
+      <div class="flex items-center gap-4">
+        <img src="https://i.ibb.co/SGkRzTh/image.png" alt="Developer" class="w-16 h-16 rounded-xl object-cover shadow-soft-lg">
+        <div>
+          <div class="font-medium text-gray-800">Muhammadqodir</div>
+          <div class="text-sm text-gray-500 mb-2">Fullstack Dasturchi</div>
+          <a href="https://pyfot.uz" target="_blank" class="text-sm text-pmBlue hover:underline">pyfot.uz</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
